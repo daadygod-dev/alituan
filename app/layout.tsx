@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist_Mono, Funnel_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { AIAssistant } from "@/components/ai-assistant";
 import { AccessibilityProvider } from "@/context/AccessibilityContext";
 
 // ─────────────────────────────────────────────────────────────────────
@@ -157,19 +155,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-inter">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+       
           <AccessibilityProvider>
             {children}
           </AccessibilityProvider>
 
 
-        </ThemeProvider>
-        <AIAssistant />
       </body>
     </html>
   )
