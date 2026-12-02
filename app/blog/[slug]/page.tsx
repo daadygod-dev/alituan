@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { notes } from "@/lib/notes-data-seo";
 
 // ─────────────────────────────────────────────────────────────────────
@@ -119,7 +118,7 @@ export default async function BlogPostPage({
           href="/"
           className="mb-10 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.15em] text-neutral-500 transition-colors hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-300"
         >
-          <ArrowLeft size={14} />
+         
           BACK
         </Link>
 
