@@ -86,7 +86,7 @@ export default function Hero() {
 
   return (
     <>
-      <section className="w-full max-w-[80%] mx-auto py-6 grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-8 lg:gap-12 items-center mb-12 space-y-12">
+      <section className="w-full max-w-[95%] md:max-w-[80%] mx-auto py-3 grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-8 lg:gap-12 items-center mb-12 space-y-12 p-5 md:p-8">
 
         {/* Portrait */}
         <div
@@ -196,7 +196,7 @@ export default function Hero() {
 
           {/* Heading */}
           <div className="w-full mt-4 ">
-            <h2 className="text-3xl sm:text-4xl xl:text-5xl font-semibold tracking-tight leading-[1.08] text-neutral-900">
+            <h2 className="text-2xl sm:text-4xl  font-semibold tracking-tight leading-[1.08] text-neutral-900">
               I build the software agencies pitch — and the content that sells it.
             </h2>
           </div>

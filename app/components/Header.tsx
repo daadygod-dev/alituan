@@ -17,7 +17,7 @@ export default function Header() {
             </div>
             <div className="p-3.5 space-y-3 hidden md:flex">
                 <nav className="flex-1 gap-6  ">
-                    <ul className="flex flex-row font-semibold text-zinc-800 text-[13px] gap-8 p-2.5">
+                    <ul className="flex flex-row font-semibold text-zinc-800 text-[12px] gap-8 p-2.5">
                         <li className="">
                             <Link href={"#about"}>
                                 ABOUT
