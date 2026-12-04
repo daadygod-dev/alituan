@@ -21,7 +21,7 @@ export default function About() {
                         About
                     </Chip>
                 </div>
-                <h2 className="text-2xl md:text-4xl font-abold text-zinc-800 text-center align-super">
+                 <h2 className="text-2xl font-bold text-zinc-900 leading-tight">
                     From product to pixels — I ship software and I make the videos that market it.
                 </h2>
             </div>

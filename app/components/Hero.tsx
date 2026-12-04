@@ -86,14 +86,14 @@ export default function Hero() {
 
   return (
     <>
-      <section className="w-full max-w-[95%] md:max-w-[80%] mx-auto py-3 grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-8 lg:gap-12 items-center mb-12 space-y-12 p-5 md:p-8">
+      <section className="w-full max-w-[95%] md:max-w-[80%] mx-auto py-3 grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-8 lg:gap-12 items-center mb-12 space-y-12 p-0 md:p-8">
 
         {/* Portrait */}
         <div
           ref={imageRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative w-full h-[65vh] min-h-[430px] rounded-[2rem] overflow-hidden bg-zinc-200 dark:bg-zinc-800 mask-b-from-60%">
+          className="relative w-full h-[65vh] min-h-[430px] rounded-[2rem] overflow-hidden bg-zinc-200 dark:bg-zinc-800 mask-b-from-60% ">
           <Image
             src="/assets/portraint/portrait.webp"
             alt="Portrait"
@@ -109,7 +109,7 @@ export default function Hero() {
 
 
 
-          <div className="absolute top-8 left-8 z-10 w-28 h-28 text-zinc-800 dark:text-white">
+          <div className="absolute top-6 left-2 md:left-4 z-10  w-24 md:w-28  h-24 md:h-28 text-zinc-800 dark:text-white">
 
             {/* Rotating curved text */}
             <svg
@@ -125,7 +125,7 @@ export default function Hero() {
 
               <text
                 fill="currentColor"
-                fontSize="7"
+                fontSize="6"
                 fontWeight="600"
                 letterSpacing="2"
               >
@@ -149,13 +149,13 @@ export default function Hero() {
     shadow-[inset_0_1px_2px_rgba(255,255,255,0.35),0_4px_20px_rgba(0,0,0,0.15)]
   ">
               <span className="text-3xl font-extrabold tracking-wider text-zinc-900 dark:text-white">
-                <ClaudeCode className="h-10 w-10" />
+                <ClaudeCode className=" h-6 md:h-10 w-6  md:w-10" />
               </span>
             </div>
 
           </div>
           <div className="absolute bottom-2 left-20 ">
-            <h2 className="font-bold text-4xl md:text-8xl lg:text-9xl antialiased text-center  text-amber-600/10  ">
+            <h2 className="font-bold text-5xl md:text-8xl  antialiased text-center  text-amber-600/10  ">
               ALITUAN
             </h2>
           </div>
@@ -164,7 +164,7 @@ export default function Hero() {
         </div>
 
         {/* Hero Content */}
-        <div className="hero-text w-full h-full py-6 flex flex-col gap-12  ">
+        <div className="hero-text w-full h-full py-6 flex flex-col gap-12 px-4  ">
 
           {/* Technologies */}
           <div className="flex-col md:flex md:gap-1.5 items-center flex-wrap gap-2">
@@ -225,7 +225,7 @@ export default function Hero() {
 
         </div>
       </section>
-      <section className="w-full max-w-8/10 border border-zinc-300 rounded-2xl justify-self-center my-6 space-y-4 md:mask-r-from-90% md:mask-l-from-90%">
+      <section className="w-full max-w-9/10 md:max-w-8/10 border border-zinc-300 rounded-2xl justify-self-center my-6 space-y-4 md:mask-r-from-90% md:mask-l-from-90%">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 border-b border-zinc-200 ">
           <div className="p-5 md:p-8 flex flex-row items-center justify-baseline  border-b md:border-r border-zinc-600/25">
             <p className="text-zinc-700 dark:text-zinc-300">
@@ -233,7 +233,7 @@ export default function Hero() {
             </p>
 
           </div>
-          <div className="border-b md:border-r border-zinc-600/25 p-5 md:p-8 flex flex-col gap-3 ">
+          <div className="border-b md:border-r border-zinc-300 p-5 md:p-8 flex flex-col gap-3 ">
             <p className="text-zinc-700 dark:text-zinc-300">
               Shipped products and UGC videos
             </p>
