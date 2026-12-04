@@ -21,12 +21,15 @@ export default function NotFound() {
             </h1>
 
             <Button
-                as={Link}
-                href="/contact"
+
+
                 className="bg-amber-600 text-black px-6"
                 size="lg"
             >
-                Go to Contact
+                <Link href="/contact">
+                    Contact me
+                </Link>
+
             </Button>
         </section>
     );
