@@ -15,7 +15,7 @@ export default function Marque({ children, speed = 20 }: MarqueProps) {
                 style={{ animationDuration: `${speed}s` }}
             >
                 {items}
-                {items /* duplicate for seamless loop */}
+                {items}
             </div>
         </div>
 

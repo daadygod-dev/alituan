@@ -14,6 +14,9 @@ import {
     CircleNumber7Fill,
 } from "@gravity-ui/icons";
 
+import Link from "next/link";
+import { Button } from "@heroui/react";
+import { ArrowDownRight } from '@gravity-ui/icons';
 gsap.registerPlugin(ScrollTrigger);
 
 interface Service {
@@ -140,7 +143,31 @@ function ServicesDesktop() {
                                         </p>
                                     </div>
                                 </div>
+
+                                {/* floating CTA — sibling to the content div above, still inside the outer article */}
+                                <Link
+                                    href={`/contact?service=${encodeURIComponent(title)}`}
+                                    className="absolute top-6 right-6 z-10"
+                                >
+                                    <Button
+                                        isIconOnly
+                                        className="
+            bg-white/10
+            backdrop-blur-xl
+            border border-white/20
+            shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_4px_16px_rgba(0,0,0,0.25)]
+            rounded-full
+            text-white
+            hover:bg-white/20
+            transition-colors
+            duration-300
+        "
+                                    >
+                                        <ArrowDownRight />
+                                    </Button>
+                                </Link>
                             </article>
+
                         ))}
                     </div>
                 </div>
@@ -150,13 +177,13 @@ function ServicesDesktop() {
             <div className="absolute bottom-6 left-[clamp(1.5rem,6vw,6rem)] right-[clamp(1.5rem,6vw,6rem)] h-[2px] bg-zinc-300/40 dark:bg-zinc-700/40">
                 <div ref={barRef} className="h-full origin-left scale-x-0 bg-amber-600" />
             </div>
-        </section>
+        </section >
     );
 }
 
 function ServicesMobile() {
     return (
-        <section className="w-full pt-4 pb-12 px-5" id="services-mobile">
+        <section className="w-full pt-4 pb-12 px-5 space-x-4" id="services-mobile">
             <div className="px-0 mb-6">
                 <Chip color="warning" variant="soft" className="bg-amber-600/35 w-fit flex gap-1.5 items-center mb-4">
                     + SERVICES
@@ -170,10 +197,11 @@ function ServicesMobile() {
                 {services.map(({ id, category, title, description, image, NumberIcon }) => (
                     <div
                         key={id}
-                       className="relative snap-center shrink-0 w-[85vw] h-[clamp(360px,60dvh,440px)] rounded-3xl overflow-hidden bg-zinc-900"
+                        className="relative snap-center shrink-0 w-[85vw] h-[clamp(360px,60dvh,440px)] rounded-3xl overflow-hidden bg-zinc-900"
                     >
                         <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover opacity-70" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-black/10" />
+
                         <div className="relative h-full flex flex-col justify-between p-5">
                             <div className="flex items-center gap-2 text-white/80">
                                 <NumberIcon className="w-4 h-4" />
@@ -184,6 +212,30 @@ function ServicesMobile() {
                                 <p className="text-sm text-white/80">{description}</p>
                             </div>
                         </div>
+
+                        {/* floating glass CTA — sibling to content div, same card */}
+                        <Link
+                            href={`/contact?service=${encodeURIComponent(title)}`}
+                            className="absolute top-5 right-5 z-10"
+                        >
+                            <Button
+                                isIconOnly
+                                className="
+                bg-white/10
+                backdrop-blur-xl
+                border border-white/20
+                shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_4px_16px_rgba(0,0,0,0.25)]
+                rounded-full
+                text-white
+                active:bg-white/25
+                active:scale-90
+                transition-all
+                duration-200
+            "
+                            >
+                                <ArrowDownRight />
+                            </Button>
+                        </Link>
                     </div>
                 ))}
             </div>
