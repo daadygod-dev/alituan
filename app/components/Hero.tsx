@@ -89,7 +89,7 @@ export default function Hero() {
     mouseY.set(0);
   };
 
-  const MotionButton = motion(Button);
+  const MotionButton = motion.create(Button);
 
   return (
     <>

@@ -117,7 +117,7 @@ function ServicesDesktop() {
                         {services.map(({ id, category, title, description, image, NumberIcon }) => (
                             <article
                                 key={id}
-                                className="relative shrink-0 w-[clamp(300px,36vw,460px)] h-[clamp(380px,62vh,620px)] rounded-3xl overflow-hidden bg-zinc-900"
+                                className="relative shrink-0 w-[clamp(300px,36vw,460px)] h-[clamp(380px,62vh,620px)] rounded-[2.5rem] overflow-hidden bg-zinc-900"
                             >
                                 <img
                                     src={image}
@@ -197,7 +197,7 @@ function ServicesMobile() {
                 {services.map(({ id, category, title, description, image, NumberIcon }) => (
                     <div
                         key={id}
-                        className="relative snap-center shrink-0 w-[85vw] h-[clamp(360px,60dvh,440px)] rounded-3xl overflow-hidden bg-zinc-900"
+                        className="relative snap-center shrink-0 w-[85vw] h-[clamp(300px,40dvh,400px)] max-h-145 rounded-[2.5rem] overflow-hidden bg-zinc-900"
                     >
                         <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover opacity-70" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-black/10" />

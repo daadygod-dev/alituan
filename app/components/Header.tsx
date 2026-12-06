@@ -18,8 +18,8 @@ export default function Header() {
 
 
     return (
-        <header className="flex items-center justify-between p-2 md:p-4 bg-white dark:bg-[#1B1F23] place-items-center-safe  w-full md:w-4/5 rounded-full justify-self-center sticky top-0 z-30">
-            <div className="justify-center items-baseline p-1.5 flex gap-1.5">
+        <header className="flex items-center justify-between p-2 md:p-4 bg-white dark:bg-[#1B1F23] place-items-center-safe  w-full h-20  justify-self-center sticky top-0 z-30">
+            <div className="justify-center items-baseline p-1.5 flex gap-1.5 md:mx-6 mx-3">
                 <Image
                     src="/assets/header-icon.png"
                     alt="Logo"
