@@ -76,6 +76,10 @@ export default function Hero() {
   const translateX = useTransform(springX, (v) => v * 15);
   const translateY = useTransform(springY, (v) => v * 15);
 
+  // Wordmark drifts opposite to the portrait for a layered, parallax feel
+  const brandX = useTransform(springX, (v) => v * -10);
+  const brandY = useTransform(springY, (v) => v * -10);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -99,9 +103,9 @@ export default function Hero() {
         <div
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative w-full h-[50vh] sm:h-[60vh] lg:h-[65vh] min-h-[320px] sm:min-h-[380px] lg:min-h-[430px] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-zinc-200 dark:bg-zinc-800 mask-b-from-70%">
+          className="relative w-full h-[50vh] sm:h-[60vh] lg:h-[65vh] min-h-[320px] sm:min-h-[380px] lg:min-h-[430px] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
           <motion.div
-            className="absolute inset-0"
+            className="absolute inset-0 z-10 mask-b-from-70%"
             style={{ x: translateX, y: translateY, scale: 1.05 }}
           >
             <Image
@@ -139,17 +143,29 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="absolute top-25 left-0 md:left-0 text-overlay-foreground -z-1">
-            <h2
-              className="font-black text-5xl sm:text-7xl md:text-9xl lg:text-[10rem] antialiased text-center text-black z-20 leading-none"
-              style={{
-                WebkitTextStroke: "2px var(--color-amber-600, #d97706)",
-                color: "transparent",
-              }}
-            >
-              ALITUAN
-            </h2>
-          </div>
+          <motion.h2
+            aria-label="ALITUAN"
+            style={{ x: brandX, y: brandY }}
+            className="pointer-events-none absolute inset-x-0 bottom-2 z-0 flex select-none justify-center"
+          >
+            {"ALITUAN".split("").map((letter, i) => (
+              <motion.span
+                key={`${letter}-${i}`}
+                aria-hidden
+                initial={{ opacity: 0, y: 60, rotateX: -90 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{
+                  delay: 0.2 + i * 0.05,
+                  duration: 0.7,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 bg-clip-text text-[clamp(2.5rem,11vw,8rem)] font-black leading-none tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(217,119,6,0.35)] dark:from-amber-200 dark:via-amber-400 dark:to-amber-600"
+                style={{ WebkitTextStroke: "1.5px rgba(217, 119, 6, 0.8)" }}
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </motion.h2>
         </div>
 
         {/* Hero Content */}
@@ -163,7 +179,7 @@ export default function Hero() {
             variants={itemVariants}
             className="flex-col md:flex md:gap-1.5 items-center flex-wrap gap-2"
           >
-            <p className="text-[13px] sm:text-[15px] text-black/50 capitalize tracking-wide mr-2">
+            <p className="text-[13px] sm:text-[15px] text-black/50 dark:text-zinc-400 capitalize tracking-wide mr-2">
               5+ Shipped Products
             </p>
             <motion.div
@@ -179,7 +195,7 @@ export default function Hero() {
                     variants={iconVariants}
                     whileHover={{ scale: 1.1, y: -2 }}
                     variant="outline"
-                    className="border border-amber-600/30"
+                    className="border border-zinc-800 dark:border-zinc-200"
                   >
                     <Icon className="w-4 h-4" />
                   </MotionButton>
@@ -189,7 +205,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={itemVariants} className="w-full mt-4">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.08] text-neutral-900">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.08] text-neutral-900 dark:text-zinc-100">
               I build the software agencies pitch — and the content that sells it.
             </h2>
           </motion.div>
@@ -218,20 +234,20 @@ export default function Hero() {
         </motion.div>
       </section>
 
-      <section className="w-full max-w-9/10 md:max-w-8/10 border border-zinc-300 rounded-2xl justify-self-center my-6 space-y-4 md:mask-r-from-90% md:mask-l-from-90%">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 border-b border-zinc-200">
-          <div className="p-5 md:p-8 flex flex-row items-center justify-baseline border-b md:border-r border-zinc-600/25">
+      <section className="w-full max-w-9/10 md:max-w-8/10 border border-zinc-300 dark:border-zinc-700 rounded-2xl justify-self-center my-6 space-y-4 md:mask-r-from-90% md:mask-l-from-90%">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="p-5 md:p-8 flex flex-row items-center justify-baseline border-b md:border-r border-zinc-600/25 dark:border-zinc-700">
             <p className="text-zinc-700 dark:text-zinc-300">
               Building and supporting software & AI for business, AI film making and UGC.
             </p>
           </div>
-          <div className="border-b md:border-r border-zinc-300 p-5 md:p-8 flex flex-col gap-3">
+          <div className="border-b md:border-r border-zinc-300 dark:border-zinc-700 p-5 md:p-8 flex flex-col gap-3">
             <p className="text-zinc-700 dark:text-zinc-300">Shipped products and UGC videos</p>
-            <h3 className="text-3xl md:text-5xl font-extrabold antialiased text-balance text-black">5+</h3>
+            <h3 className="text-3xl md:text-5xl font-extrabold antialiased text-balance text-black dark:text-zinc-100">5+</h3>
           </div>
           <div className="border-none p-5 md:p-8 flex flex-col gap-3">
             <p className="text-zinc-700 dark:text-zinc-300">Years Build and creating.</p>
-            <h3 className="text-3xl md:text-5xl font-extrabold antialiased text-balance text-black">2+</h3>
+            <h3 className="text-3xl md:text-5xl font-extrabold antialiased text-balance text-black dark:text-zinc-100">2+</h3>
           </div>
         </div>
 

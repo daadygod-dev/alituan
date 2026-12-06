@@ -63,7 +63,7 @@ export default function About() {
                 </motion.div>
                 <motion.h2
                     variants={itemVariants}
-                    className="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.08] text-neutral-900"
+                    className="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.08] text-neutral-900 dark:text-zinc-100"
                 >
                     From product to pixels — I ship software and I make the videos that market it.
                 </motion.h2>
@@ -94,25 +94,25 @@ export default function About() {
                     </motion.div>
 
                     <div className="flex flex-col gap-2 space-y-2 mt-4">
-                        <motion.p variants={itemVariants} className="text-zinc-800">
+                        <motion.p variants={itemVariants} className="text-zinc-800 dark:text-zinc-200">
                             I'm Umuhoza Samuel — Full-Stack Developer, AI Builder, Virtual Assistant
                             and Creator based in Kigali, Rwanda.
                         </motion.p>
 
-                        <motion.p variants={itemVariants} className="text-zinc-700">
+                        <motion.p variants={itemVariants} className="text-zinc-700 dark:text-zinc-300">
                             My background blends web and app development with hands-on technical
                             support. I build web platforms, dashboards, and offline-first systems
                             like POS software — and I set up and configure the business systems
                             (CCTV, software, networks) that companies rely on every day.
                         </motion.p>
 
-                        <motion.p variants={itemVariants} className="text-zinc-600">
+                        <motion.p variants={itemVariants} className="text-zinc-600 dark:text-zinc-400">
                             My journey as an engineer started in 2023 at Lycée de Muhura, where I
                             began building simple static websites and grew year by year into
                             interactive websites and full business software.
                         </motion.p>
 
-                        <motion.p variants={itemVariants} className="text-zinc-500">
+                        <motion.p variants={itemVariants} className="text-zinc-500 dark:text-zinc-400">
                             As AI started reshaping how content gets made — including marketing
                             videos — I began working with different AI tools to create videos for
                             ads and for other content creators.
@@ -129,17 +129,17 @@ export default function About() {
                             <div className="flex flex-col items-start gap-2">
                                 <ButtonGroup
                                     variant="tertiary"
-                                    className="border border-amber-600/30 rounded-full  "
+                                    className="border border-zinc-800 dark:border-zinc-200 rounded-full  "
                                 >
                                     <Tooltip>
                                         <MotionButton variants={socialIconVariants} whileHover={{ scale: 1.15, y: -2 }} whileTap={{ scale: 0.9 }} className="bg-transparent hover:bg-transparent data-[hover=true]:bg-transparent">
                                             <Link href="https://github.com/daadygod-dev">
-                                                <Github className="w-6 h-6" />
+                                                <Github variant="mono" className="w-6 h-6 text-zinc-800 dark:text-zinc-200" />
                                             </Link>
                                         </MotionButton>
                                         <Tooltip.Content placement="top" showArrow>
                                             <TooltipArrow />
-                                            <p className="text-amber-700">Github</p>
+                                            <p className="text-amber-700 dark:text-amber-400">Github</p>
                                         </Tooltip.Content>
                                     </Tooltip>
 
@@ -147,12 +147,12 @@ export default function About() {
                                         <MotionButton variants={socialIconVariants} whileHover={{ scale: 1.15, y: -2 }} whileTap={{ scale: 0.9 }} className="bg-transparent hover:bg-transparent data-[hover=true]:bg-transparent">
                                             <Link href="https://x.com/GoDaddy35729">
                                                 <ButtonGroup.Separator />
-                                                <X className="w-6 h-6" />
+                                                <X variant="mono" className="w-6 h-6 text-zinc-800 dark:text-zinc-200" />
                                             </Link>
                                         </MotionButton>
                                         <Tooltip.Content placement="top" showArrow>
                                             <TooltipArrow />
-                                            <p className="text-amber-700">X (Twitter)</p>
+                                            <p className="text-amber-700 dark:text-amber-400">X (Twitter)</p>
                                         </Tooltip.Content>
                                     </Tooltip>
 
@@ -165,7 +165,7 @@ export default function About() {
                                         </MotionButton>
                                         <Tooltip.Content placement="top" showArrow>
                                             <TooltipArrow />
-                                            <p className="text-amber-700">LinkedIn</p>
+                                            <p className="text-amber-700 dark:text-amber-400">LinkedIn</p>
                                         </Tooltip.Content>
                                     </Tooltip>
 
@@ -178,7 +178,7 @@ export default function About() {
                                         </MotionButton>
                                         <Tooltip.Content placement="top" showArrow>
                                             <TooltipArrow />
-                                            <p className="text-amber-700">TikTok</p>
+                                            <p className="text-amber-700 dark:text-amber-400">TikTok</p>
                                         </Tooltip.Content>
                                     </Tooltip>
                                 </ButtonGroup>

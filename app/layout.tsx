@@ -3,6 +3,8 @@ import { Geist_Mono, Funnel_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { AccessibilityProvider } from "@/context/AccessibilityContext";
+import { Providers } from "./providers";
+import Header from "./components/Header";
 
 // ─────────────────────────────────────────────────────────────────────
 // FILL THESE IN BEFORE PUBLISHING. These feed both the metadata below
@@ -155,12 +157,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-inter">
-       
+        <Providers>
           <AccessibilityProvider>
+            <Header />
             {children}
           </AccessibilityProvider>
-
-
+        </Providers>
       </body>
     </html>
   )

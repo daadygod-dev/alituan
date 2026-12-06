@@ -1,34 +1,22 @@
 // app/providers.tsx
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { ThemeProvider } from "next-themes";
 
-type Theme = "light" | "dark" | "system";
-const ThemeContext = createContext<{ theme: Theme; setTheme: (t: Theme) => void }>({
-  theme: "system",
-  setTheme: () => {},
-});
-
+// Thin wrapper around next-themes so there is a single place where the
+// theme mechanics (class on <html>, persistence, system preference) are
+// configured. Components keep importing { useTheme } from here.
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("system");
-
-  useEffect(() => {
-    const stored = (localStorage.getItem("theme") as Theme) || "system";
-    setTheme(stored);
-  }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const isDark =
-      theme === "dark" ||
-      (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    root.classList.toggle("dark", isDark);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      {children}
+    </ThemeProvider>
   );
 }
 
-export const useTheme = () => useContext(ThemeContext);
+export { useTheme } from "next-themes";

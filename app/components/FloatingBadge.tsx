@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 
 type FloatMode = "pendulum" | "drift" | "sway";
 
@@ -13,6 +15,12 @@ interface FloatingBadgeProps {
   cordLength?: number;
 }
 
+const floatAnimation: Record<FloatMode, string> = {
+  pendulum: "animate-badge-pendulum",
+  drift: "animate-badge-drift",
+  sway: "animate-badge-sway",
+};
+
 export default function FloatingBadge({
   src,
   name,
@@ -21,17 +29,30 @@ export default function FloatingBadge({
   mode = "pendulum",
   cordLength = 80,
 }: FloatingBadgeProps) {
+  const [isDragging, setIsDragging] = useState(false);
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div className="flex flex-col items-center">
+    <motion.div
+      drag
+      dragConstraints={{ left: -80, right: 80, top: -80, bottom: 80 }}
+      dragElastic={0.25}
+      dragMomentum={!reduceMotion}
+      dragTransition={{
+        bounceStiffness: 180,
+        bounceDamping: 22,
+        power: 0.3,
+        timeConstant: 650,
+      }}
+      whileDrag={{ scale: 1.04 }}
+      onDragStart={() => setIsDragging(true)}
+      onDragEnd={() => setIsDragging(false)}
+      className="flex cursor-grab touch-none select-none flex-col items-center active:cursor-grabbing"
+    >
       {/* Cord + clip + card, all rotating together */}
       <div
-        className={`flex flex-col items-center origin-top ${
-          mode === "pendulum"
-            ? "animate-badge-pendulum"
-            : mode === "drift"
-            ? "animate-badge-drift"
-            : "animate-badge-sway"
-        }`}
+        className={`flex flex-col items-center origin-top ${floatAnimation[mode]}`}
+        style={{ animationPlayState: isDragging ? "paused" : "running" }}
       >
         {/* Cord */}
         <div
@@ -63,6 +84,6 @@ export default function FloatingBadge({
           </span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

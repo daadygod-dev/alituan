@@ -29,31 +29,31 @@ export default function Placements({
                             <nav className="flex flex-col gap-1">
                                 <Link
                                     href="#about"
-                                    className="font-semibold text-zinc-800 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 transition-colors"
+                                    className="font-semibold text-zinc-800 dark:text-zinc-200 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                                 >
                                     ABOUT
                                 </Link>
                                 <Link
                                     href="#services"
-                                    className="font-semibold text-zinc-800 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 transition-colors"
+                                    className="font-semibold text-zinc-800 dark:text-zinc-200 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                                 >
                                     SERVICES
                                 </Link>
                                 <Link
                                     href="#work"
-                                    className="font-semibold text-zinc-800 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 transition-colors"
+                                    className="font-semibold text-zinc-800 dark:text-zinc-200 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                                 >
                                     WORKS
                                 </Link>
                                 <Link
                                     href="skills"
-                                    className="font-semibold text-zinc-800 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 transition-colors"
+                                    className="font-semibold text-zinc-800 dark:text-zinc-200 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                                 >
                                     SKILLS
                                 </Link>
                                 <Link
                                     href="contact"
-                                    className="font-semibold text-zinc-800 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 transition-colors"
+                                    className="font-semibold text-zinc-800 dark:text-zinc-200 text-sm py-3 px-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                                 >
                                     CONTACTS
                                 </Link>
@@ -61,7 +61,7 @@ export default function Placements({
                                 <Link
                                     href="/samuel_CV.pdf"
                                     download="/samuel_CV.pdf"
-                                    className="border-amber-700/50 border rounded-full flex gap-1.5 justify-center items-center text-black mt-3 py-2 px-4 hover:bg-zinc-100 transition-colors"
+                                    className="border-amber-700/50 border rounded-full flex gap-1.5 justify-center items-center text-black dark:text-zinc-100 mt-3 py-2 px-4 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                                 >
                                     <CircleArrowDownFill />
                                     Download CV

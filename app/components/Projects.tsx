@@ -3,26 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight } from "@gravity-ui/icons";
+import { ArrowDownRight, CircleChevronLeftFill, CircleChevronRightFill } from "@gravity-ui/icons";
+import { projects } from "@/lib/projects-data";
 
-type Project = {
-    id: number;
-    name: string;
-    company: string;
-    year: string;
-    description: string;
-    image: string;
-    href: string;
-};
-
-const projects: Project[] = [
-    { id: 1, name: "Bravn POS", company: "Bravn Tech", year: "2026", description: "Point-of-sale system for sales, inventory and reporting.", image: "/assets/services/api.webp", href: "/projects/bravn-pos" },
-    { id: 2, name: "Bravn Apps Website", company: "Bravn Tech", year: "2026", description: "Marketing website showcasing the Bravn app suite.", image: "/assets/services/video.webp", href: "/projects/bravn-apps" },
-    { id: 3, name: "Smart Round Clinic", company: "Miniroot", year: "2026", description: "Clinic management with patient records and appointments.", image: "/assets/projects/smart-round-clinic.png", href: "/projects/smart-round-clinic" },
-    { id: 4, name: "UremboHub", company: "Miniroot", year: "2026", description: "Platform for finding and requesting everyday services.", image: "/assets/projects/urembohub.png", href: "/projects/urembohub" },
-    { id: 5, name: "Tujyane Travels", company: "Tujyane", year: "2025", description: "Travel booking experience built for easy trip planning.", image: "/assets/projects/tujyane.png", href: "/projects/tujyane" },
-    { id: 6, name: "Orvantis Digital", company: "Orvantis Digital", year: "2026", description: "Company website for a digital services studio.", image: "/assets/projects/orvantis.png", href: "/projects/orvantis" },
-];
 
 const container = {
     hidden: {},
@@ -42,13 +25,13 @@ export default function Projects() {
     };
 
     return (
-        <section className="mx-2 md:mx-6 my-8 md:my-12 py-6 md:py-10">
+        <section className="mx-2 md:mx-6 my-8 md:my-12 py-6 md:py-10 px-0 md:px-5" id="work">
             <div className="flex items-end justify-between gap-6 mb-8 md:mb-10 px-3 md:px-4">
                 <div>
-                    <h3 className="text-3xl md:text-5xl font-bold text-zinc-900">
+                    <h3 className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-zinc-100">
                         Explore projects
                     </h3>
-                    <p className="mt-3 text-sm md:text-base text-zinc-600 max-w-md">
+                    <p className="mt-3 text-sm md:text-base text-zinc-600 dark:text-zinc-400 max-w-md">
                         Platforms, dashboards and tools I&apos;ve designed and built.
                     </p>
                 </div>
@@ -56,16 +39,16 @@ export default function Projects() {
                     <button
                         onClick={() => scrollBy(-1)}
                         aria-label="Scroll left"
-                        className="w-10 h-10 rounded-full border border-zinc-300 flex items-center justify-center hover:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                        className="group w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-zinc-200 dark:hover:bg-zinc-700 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100"
                     >
-                        ‹
+                        <CircleChevronLeftFill className="transition-transform duration-300 group-hover:-translate-x-0.5" />
                     </button>
                     <button
                         onClick={() => scrollBy(1)}
                         aria-label="Scroll right"
-                        className="w-10 h-10 rounded-full border border-zinc-300 flex items-center justify-center hover:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                        className="group w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-zinc-200 dark:hover:bg-zinc-700 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100"
                     >
-                        ›
+                        <CircleChevronRightFill className="transition-transform duration-300 group-hover:translate-x-0.5" />
                     </button>
                 </div>
             </div>
@@ -76,13 +59,13 @@ export default function Projects() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.2 }}
-                className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 px-3 md:px-4 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 px-3 md:px-4 scroll-px-3 md:scroll-px-4 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-                {projects.map(({ id, name, company, description, image, href }) => (
+                {projects.map(({ id, name, company, description, image, slug }) => (
                     <motion.article
                         key={id}
                         variants={cardVariant}
-                        className="group relative snap-start shrink-0 w-[clamp(360px,38vw,580px)] md:w-[clamp(300px,36vw,460px)] md:h-[clamp(380px,62vh,620px)] aspect-[1/1] max-h-[580px] rounded-[2.5rem] overflow-hidden bg-zinc-900 h-[clamp(300px,40dvh,400px)] "
+                        className="group relative snap-start shrink-0 w-[85vw] sm:w-[clamp(360px,38vw,580px)] md:w-[clamp(300px,36vw,460px)] md:h-[clamp(380px,62vh,580px)] aspect-[1/1] max-h-[580px] rounded-[2.5rem] overflow-hidden bg-zinc-900 h-[clamp(300px,40dvh,400px)] dark:border dark:border-zinc-800 "
                     >
                         {/* Full-bleed image */}
                         <img
@@ -116,12 +99,15 @@ export default function Projects() {
 
                         {/* Circular arrow button; the link covers the whole card */}
                         <Link
-                            href={href}
+                            href={`/projects/${slug}`}
                             aria-label={`View ${name}`}
                             className="absolute inset-0 z-10 rounded-[2.5rem] focus-visible:outline-none"
                         >
-                            <span className="absolute top-5 right-5 flex items-center justify-center w-11 h-11 rounded-full bg-white/25 backdrop-blur-md border border-white/50 text-white transition-colors duration-300 group-hover:bg-white group-hover:text-zinc-900">
-                                <ArrowDownRight className="w-5 h-5" />
+                            <span
+                                aria-hidden="true"
+                                className="absolute top-5 right-5 flex items-center justify-center w-11 h-11 rounded-full bg-white text-zinc-900 shadow-lg shadow-black/20 transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-amber-600 group-hover:text-black active:scale-95"
+                            >
+                                <ArrowDownRight className="w-5 h-5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                             </span>
                         </Link>
                     </motion.article>

@@ -3,6 +3,7 @@
 import { useRef, useLayoutEffect, useState, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import { Chip } from "@heroui/react";
 import {
     CircleNumber1Fill,
@@ -61,6 +62,25 @@ function ServicesDesktop() {
                 return Math.max(1, lastRightEdge + END_GAP - viewport.clientWidth);
             };
 
+            // One-time reveal as the section locks into its pinned state —
+            // not re-triggered per card, not tied to the horizontal scrub.
+            gsap.fromTo(
+                track.children,
+                { opacity: 0, y: 24 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    stagger: 0.06,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top top+=1",
+                        toggleActions: "play none none reverse",
+                    },
+                }
+            );
+
             const tl = gsap.timeline({
                 defaults: { ease: "none" },
                 scrollTrigger: {
@@ -94,7 +114,6 @@ function ServicesDesktop() {
             className="relative w-full h-dvh overflow-hidden"
         >
             <div className="flex h-full items-center">
-                {/* Fixed left column — stays in place the whole time */}
                 <div className="hidden lg:flex flex-col justify-center shrink-0 w-[30vw] pl-[clamp(1.5rem,6vw,6rem)] pr-8">
                     <Chip
                         color="warning"
@@ -108,7 +127,6 @@ function ServicesDesktop() {
                     </h2>
                 </div>
 
-                {/* Scrolling track */}
                 <div ref={viewportRef} className="overflow-hidden flex-1 h-full flex items-center">
                     <div
                         ref={trackRef}
@@ -117,12 +135,12 @@ function ServicesDesktop() {
                         {services.map(({ id, category, title, description, image, NumberIcon }) => (
                             <article
                                 key={id}
-                                className="relative shrink-0 w-[clamp(300px,36vw,460px)] h-[clamp(380px,62vh,620px)] rounded-[2.5rem] overflow-hidden bg-zinc-900"
+                                className="group relative shrink-0 w-[clamp(300px,36vw,460px)] h-[clamp(380px,62vh,620px)] rounded-[2.5rem] overflow-hidden bg-zinc-900"
                             >
                                 <img
                                     src={image}
                                     alt={title}
-                                    className="absolute inset-0 w-full h-full object-cover opacity-70"
+                                    className="absolute inset-0 w-full h-full object-cover opacity-70 transition-transform duration-700 ease-out group-hover:scale-105"
                                 />
                                 <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-black/10" />
 
@@ -144,10 +162,9 @@ function ServicesDesktop() {
                                     </div>
                                 </div>
 
-                                {/* floating CTA — sibling to the content div above, still inside the outer article */}
                                 <Link
                                     href={`/contact?service=${encodeURIComponent(title)}`}
-                                    className="absolute top-6 right-6 z-10"
+                                    className="absolute top-6 right-6 z-10 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                 >
                                     <Button
                                         isIconOnly
@@ -159,7 +176,9 @@ function ServicesDesktop() {
             rounded-full
             text-white
             hover:bg-white/20
-            transition-colors
+            hover:scale-110
+            active:scale-95
+            transition-all
             duration-300
         "
                                     >
@@ -173,13 +192,22 @@ function ServicesDesktop() {
                 </div>
             </div>
 
-            {/* Progress bar */}
             <div className="absolute bottom-6 left-[clamp(1.5rem,6vw,6rem)] right-[clamp(1.5rem,6vw,6rem)] h-[2px] bg-zinc-300/40 dark:bg-zinc-700/40">
                 <div ref={barRef} className="h-full origin-left scale-x-0 bg-amber-600" />
             </div>
         </section >
     );
 }
+
+const mobileContainer = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.08 } },
+};
+
+const mobileCard = {
+    hidden: { opacity: 0, y: 28, scale: 0.96 },
+    show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const } },
+};
 
 function ServicesMobile() {
     return (
@@ -188,16 +216,23 @@ function ServicesMobile() {
                 <Chip color="warning" variant="soft" className="bg-amber-600/35 w-fit flex gap-1.5 items-center mb-4">
                     + SERVICES
                 </Chip>
-                <h2 className="text-2xl font-bold text-zinc-900 leading-tight">
+                <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 leading-tight">
                     Software, content, and systems — built to actually work for your business.
                 </h2>
             </div>
 
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-5 px-5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <motion.div
+                variants={mobileContainer}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-5 px-5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            >
                 {services.map(({ id, category, title, description, image, NumberIcon }) => (
-                    <div
+                    <motion.div
                         key={id}
-                        className="relative snap-center shrink-0 w-[85vw] h-[clamp(300px,40dvh,400px)] max-h-145 rounded-[2.5rem] overflow-hidden bg-zinc-900"
+                        variants={mobileCard}
+                        className="relative snap-center shrink-0 w-[85vw] h-[clamp(300px,40dvh,400px)] max-h-145 rounded-[2.5rem] overflow-hidden bg-zinc-900 focus-within:ring-2 focus-within:ring-amber-600 focus-within:ring-offset-2"
                     >
                         <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover opacity-70" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-black/10" />
@@ -213,10 +248,9 @@ function ServicesMobile() {
                             </div>
                         </div>
 
-                        {/* floating glass CTA — sibling to content div, same card */}
                         <Link
                             href={`/contact?service=${encodeURIComponent(title)}`}
-                            className="absolute top-5 right-5 z-10"
+                            className="absolute top-5 right-5 z-10 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
                             <Button
                                 isIconOnly
@@ -236,9 +270,9 @@ function ServicesMobile() {
                                 <ArrowDownRight />
                             </Button>
                         </Link>
-                    </div>
+                    </motion.div>
                 ))}
-            </div>
+            </motion.div>
         </section>
     );
 }
