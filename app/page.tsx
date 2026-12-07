@@ -6,6 +6,7 @@ import { Button } from "@heroui/react";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
+import Pricing from "./components/Pricing";
 import Projects from "./components/Projects";
 
 
@@ -18,6 +19,7 @@ export default function Home() {
       <About />
       <Services />
       <Projects />
+      <Pricing />
   
     </div>
   );

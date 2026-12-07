@@ -71,7 +71,7 @@ export default function Projects() {
                         <img
                             src={image}
                             alt={name}
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                            className="absolute inset-0 w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                         />
 
                         {/* Dark gradient for text legibility */}
